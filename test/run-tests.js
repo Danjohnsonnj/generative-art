@@ -8,6 +8,7 @@ import * as exportPanelTests from "./export-panel.test.js";
 import * as exportSvgTests from "./export-svg.test.js";
 import * as flowFieldTests from "./flow-field.test.js";
 import * as geometryTests from "./geometry.test.js";
+import * as inkGrowthTests from "./ink-growth.test.js";
 import * as inkTonalTests from "./ink-tonal.test.js";
 import * as libraryPanelTests from "./library-panel.test.js";
 import * as migrationTests from "./migration.test.js";
@@ -30,6 +31,7 @@ const testModules = [
   migrationTests,
   checkpointPanelTests,
   flowFieldTests,
+  inkGrowthTests,
   inkTonalTests,
   cleanVectorTests,
   libraryPanelTests,
