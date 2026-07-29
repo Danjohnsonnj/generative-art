@@ -119,8 +119,8 @@ export const tests = [
     name: "ink-growth fixture has stable stroke count and point hash",
     fn(assert) {
       const geometry = generateFixture();
-      assert.equal(geometry.strokes.length, 8);
-      assert.equal(pointHash(geometry), "f7ec9b55");
+      assert.equal(geometry.strokes.length, 16);
+      assert.equal(pointHash(geometry), "24cf16e2");
     },
   },
   {

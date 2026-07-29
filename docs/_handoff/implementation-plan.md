@@ -2,7 +2,7 @@
 
 Cold-start executable plan for [phases.md](phases.md) Phases 4-10. Names exact files, one implementation path, prerequisites, out-of-scope work, and deterministic verification per increment. This document does not restate product/technical rationale — see [product-brief.md](product-brief.md) and [tech-brief.md](tech-brief.md) for that.
 
-**Status:** Approved and in execution. Phases 4–7 complete; Phase 8 next. See [HANDOFF.md](HANDOFF.md) for the current next action.
+**Status:** Approved and in execution. Phases 4–7 complete; Phase 8 Slices 8.1–8.2 complete, awaiting user hard UAT acceptance before Phase 9. See [HANDOFF.md](HANDOFF.md) for the current next action.
 
 ## Global prerequisites (one-time, before Slice 4.1)
 
@@ -149,10 +149,10 @@ docs/
 
 | Slice | Files | Automated verify |
 | --- | --- | --- |
-| 8.1 `ink-growth` system | `js/systems/ink-growth.js`, `test/ink-growth.test.js` | Across a small matrix of param extremes, a fixed seed always produces finite, in-bounds geometry (no `NaN`/`Infinity`, no coordinates outside the `normalized-v1` rectangle); default params produce a measurable branch-count asymmetry across N seeds (non-zero variance left vs. right), encoded as a numeric assertion so a regression to a symmetric binary tree fails the test; emitted stroke shapes (`closed`/`fill`/`tags` combinations) are all within the required IR types both `clean-vector` and `ink-tonal` declare support for, per each style's `capabilities` |
-| 8.2 Registration + preset picker | `js/core/bootstrap.js` updated; system switcher added to UI | — (covered by UAT) |
+| 8.1 `ink-growth` system | `js/systems/ink-growth.js`, `test/ink-growth.test.js` | Across a small matrix of param extremes, a fixed seed always produces finite, in-bounds geometry (no `NaN`/`Infinity`, no coordinates outside the `normalized-v1` rectangle); default params produce a measurable branch-count asymmetry across N seeds (non-zero variance left vs. right), encoded as a numeric assertion so a regression to a symmetric binary tree fails the test; emitted stroke shapes (`closed`/`fill`/`tags` combinations) are all within the required IR types both `clean-vector` and `ink-tonal` declare support for, per each style's `capabilities`. **Complete 2026-07-29.** |
+| 8.2 Registration + preset picker | `js/core/bootstrap.js` updated; system switcher added to UI | — (covered by UAT). **Complete 2026-07-29.** |
 
-**Hard phase UAT:** create and fork `ink-growth` works in both v1 styles; visually confirm asymmetry and negative space, not a "fractal tree on black" demo — matching [phases.md](phases.md) Phase 8.
+**Hard phase UAT:** create and fork `ink-growth` works in both v1 styles; visually confirm asymmetry and negative space, not a "fractal tree on black" demo — matching [phases.md](phases.md) Phase 8. **Agent Chrome pass recorded 2026-07-29; awaiting user acceptance.**
 
 ---
 

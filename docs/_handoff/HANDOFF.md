@@ -3,7 +3,7 @@
 **Goal:** Build a programmable generative art canvas for organic, recursive, style-rich abstract art — modernist/ink/Bauhaus-inspired, not cheesy fractal kitsch.
 
 **Current phase:** Phase 8 - Second composition system
-**Next action:** Start Slice 8.1 (`ink-growth` system) from `docs/_handoff/implementation-plan.md`: add `js/systems/ink-growth.js` and `test/ink-growth.test.js` with finite in-bounds geometry, measurable branch asymmetry across seeds, and IR shapes both v1 styles can render. Honor the hard Phase 8 UAT after Slice 8.2.
+**Next action:** Await user acceptance of the Phase 8 hard UAT (create/fork `ink-growth` in both v1 styles; confirm asymmetry, negative space, non-binary-tree defaults). Do not start Phase 9 until accepted. After acceptance: start Slice 9.1 from `docs/_handoff/implementation-plan.md`.
 
 **Hard invariants:** Preserve exact checkpoint rendering across engine evolution. The shipped tool has no build step and supports both solo exploration and agent-guided extension.
 
@@ -26,5 +26,5 @@
 - lessons.md - curated, accreted toolkit (carried in Required reading)
 - docs/extension-guide.md - extension mechanics (carried in Required reading for this phase)
 
-**Open decisions:** None blocking. Chrome direction is approved and recorded in `lessons.md`. Phase 5, Phase 6, and Phase 7 hard UATs accepted 2026-07-11.
-**Last updated:** 2026-07-11 after Phase 7 complete (Slices 7.1–7.3 + hard UAT accepted); next is Slice 8.1.
+**Open decisions:** None blocking. Chrome direction is approved and recorded in `lessons.md`. Phase 5, Phase 6, and Phase 7 hard UATs accepted 2026-07-11. Phase 8 agent Chrome UAT recorded 2026-07-29; awaiting user acceptance.
+**Last updated:** 2026-07-29 after Slices 8.1–8.2 complete + agent Chrome hard UAT pass; awaiting user Phase 8 acceptance before Phase 9.

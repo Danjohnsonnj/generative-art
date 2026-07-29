@@ -125,3 +125,9 @@
 - Context: Phase 7 capability UI must gate SVG without stale dimensions after a viewport resize.
 - Lesson: Keep the last normalized geometry/style/params on the app shell, then resolve `widthPx`/`heightPx` from the live canvas only when exporting. Disable the SVG control with an inline explanation when `capabilities.svg` is false; never download an empty or raster-wrapped `.svg`.
 - Evidence: Phase 7 Slices 7.2–7.3 and hard UAT, 2026-07-11.
+
+## Prove fork source immutability via library reopen
+
+- Context: Phase 8 hard UAT forks an ink-growth work, mutates the fork, then must show the source unchanged.
+- Lesson: A fork replaces the in-memory active work, so the source revision is no longer in the checkpoint history list. Persist first, then reopen the source from the library (or re-import its exported JSON) to prove the unchanged canvas and params.
+- Evidence: Phase 8 agent Chrome UAT, 2026-07-29.

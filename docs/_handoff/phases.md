@@ -46,7 +46,7 @@ See [implementation-plan.md](implementation-plan.md) for the exact files, slice 
 
 - Add `ink-growth`, its parameter schema, intentional anti-fractal defaults, and rendering through both v1 styles.
 - Automated verify: fixed seeds produce stable, finite geometry with no unsupported required IR types.
-- Hard UAT: create and fork ink-growth works in both styles; confirm asymmetry, negative space, and non-binary-tree defaults.
+- Hard UAT: create and fork ink-growth works in both styles; confirm asymmetry, negative space, and non-binary-tree defaults. **Slices 8.1–8.2 committed 2026-07-29; agent Chrome UAT passed; awaiting user acceptance.**
 
 ## Phase 9 - Framing-quality print export
 

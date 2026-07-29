@@ -251,3 +251,10 @@
 - Verified: User acceptance of the Phase 7 exit criteria; Slices 7.1–7.3 already committed; browser suite last green at 51 passed / 0 failed.
 - Learned: Capability gating plus live canvas dimensions at export time is enough for the SVG reopen check without a separate preview surface.
 - Overwrote: HANDOFF.md, phases.md, implementation-plan.md, progress-log.md, lessons.md, `docs/extension-guide.md`.
+
+## 2026-07-29 - Session 7a: Phase 8 Slices 8.1–8.2 + agent UAT
+
+- Happened: Added `ink-growth@1` asymmetric branching system with blotches and intentional negative space; registered it in bootstrap; added a control-rail system picker mirroring the style picker. Tuned defaults for readable sparse growth. Documented Phase 8 verification in the extension guide.
+- Verified: Browser suite 55 passed / 0 failed with a clean console. Chrome hard UAT: switched to ink-growth in `ink-tonal` and `clean-vector`; checkpoint → fork → mutate shoots → reopen source from library restored identical canvas and default shoots; asymmetry/negative-space composition confirmed visually (not a binary tree demo).
+- Learned: After fork, prove source immutability by reopening the library work (or re-importing exported JSON), not by seeking the source revision in the fork's history list.
+- Overwrote: `js/systems/ink-growth.js`, `test/ink-growth.test.js`, `test/run-tests.js`, `js/core/bootstrap.js`, `js/main.js`, `docs/extension-guide.md`, HANDOFF.md, implementation-plan.md, phases.md, lessons.md, progress-log.md.
