@@ -10,10 +10,12 @@ import {
   validateParams,
 } from "./registry.js";
 import * as flowField from "../systems/flow-field.js";
+import * as inkGrowth from "../systems/ink-growth.js";
 import * as cleanVector from "../styles/clean-vector.js";
 import * as inkTonal from "../styles/ink-tonal.js";
 
 registerSystem(flowField);
+registerSystem(inkGrowth);
 registerStyle(cleanVector);
 registerStyle(inkTonal);
 

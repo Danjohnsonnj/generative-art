@@ -8,7 +8,7 @@ import { createRng } from "./core/rng.js";
 import { openIndexedDbArtworkStore } from "./core/store-indexeddb.js";
 import { createRevisionThumbnail } from "./core/thumbnails.js";
 import { createWorkSession } from "./core/work-session.js";
-import { getStyle, getSystem, listStyles } from "./core/registry.js";
+import { getStyle, getSystem, listStyles, listSystems } from "./core/registry.js";
 import flowInkWash from "./presets/flow-ink-wash.js";
 import { createCanvasView } from "./ui/canvas-view.js";
 import { createCheckpointPanel } from "./ui/checkpoint-panel.js";
@@ -355,6 +355,55 @@ function createModuleControls(label, module, params, updateParams) {
   return section;
 }
 
+function createSystemPicker() {
+  const section = document.createElement("section");
+  const title = document.createElement("h2");
+  const form = document.createElement("div");
+  const control = document.createElement("div");
+  const label = document.createElement("label");
+  const select = document.createElement("select");
+
+  section.className = "module-controls";
+  title.className = "module-controls__title";
+  title.textContent = "System";
+  form.className = "schema-form";
+  control.className = "schema-control";
+  label.htmlFor = "system-picker";
+  label.textContent = "Composition";
+  select.id = "system-picker";
+
+  for (const system of listSystems().sort((left, right) =>
+    left.default.label.localeCompare(right.default.label),
+  )) {
+    const option = document.createElement("option");
+    option.value = `${system.default.id}@${system.default.version}`;
+    option.textContent = system.default.label;
+    option.selected =
+      system.default.id === modules.system.default.id &&
+      system.default.version === modules.system.default.version;
+    select.append(option);
+  }
+
+  select.addEventListener("change", () => {
+    const [id, version] = select.value.split("@");
+    modules = {
+      ...modules,
+      system: getSystem(id, Number(version)),
+    };
+    state.systemParams = { ...modules.system.default.defaultParams };
+    syncSessionDraft();
+    updateShellReadouts();
+    renderControls();
+    renderArtwork();
+    schedulePersistence();
+  });
+
+  control.append(label, select);
+  form.append(control);
+  section.append(title, form);
+  return section;
+}
+
 function createStylePicker() {
   const section = document.createElement("section");
   const title = document.createElement("h2");
@@ -406,6 +455,7 @@ function createStylePicker() {
 
 function renderControls() {
   elements.controlContent.replaceChildren(
+    createSystemPicker(),
     createStylePicker(),
     createModuleControls(
       "System",
